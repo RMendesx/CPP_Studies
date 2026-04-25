@@ -1,0 +1,36 @@
+#include <iostream>
+
+int main() {
+    int n;
+    int idade;
+    int soma = 0;
+    float media;
+
+    std::cout << "Quantas pessoas? ";
+    std::cin >> n;
+
+    if (n <= 0) {
+        std::cout << "Quantidade invalida.";
+        return 0;
+    }
+
+    for (int i = 1; i <= n; i++) {
+        std::cout << "Digite a idade da pessoa " << i << ": ";
+        std::cin >> idade;
+        soma += idade;
+    }
+
+    media = soma / n;
+
+    std::cout << "Media das idades: " << media << std::endl;
+
+    if (media >= 0 && media <= 25) {
+        std::cout << "Turma jovem";
+    } else if (media <= 60) {
+        std::cout << "Turma adulta";
+    } else {
+        std::cout << "Turma idosa";
+    }
+
+    return 0;
+}

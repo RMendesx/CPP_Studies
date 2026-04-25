@@ -1,0 +1,47 @@
+#include <iostream>
+
+int main (){
+	int base, expoente,expoente_index;
+	float resultado = 1;
+	
+	std::cout << "Digite a base: ";
+	std::cin>> base;
+	
+	std::cout << "Digite o expoente: ";
+	std::cin>> expoente;
+	
+	expoente_index = expoente;
+	
+		if (base == 0 && expoente == 0){
+  	 	  std::cout << "Indefinido";	
+		} 
+		else if (expoente >= 0) 
+		{
+	        
+			while (expoente_index > 0){
+		    	resultado = resultado * base;
+		    	--expoente_index;
+		    }
+		    std::cout <<  "resultado: " << resultado;
+
+		} 
+		else if (expoente < 0) 
+		{ 
+ 			
+			while (expoente_index < 0){
+                resultado = resultado * base;
+		    	++expoente_index;
+		    } 
+		    
+		    if (base < 0 && expoente % 2 != 0) {
+	 	   	    std::cout <<  "resultado: - 1/" << (resultado * -1);
+    		} 
+			else
+			{
+				std::cout <<  "resultado: 1/" << resultado;		  
+			}
+
+		}
+		
+	return 0;
+}
